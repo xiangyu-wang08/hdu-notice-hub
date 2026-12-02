@@ -1,4 +1,4 @@
-"""用户选定的25个公开通知栏目；原20个来源沿用朋友版本清单并经实测。"""
+"""杭电通知集的通知来源配置。"""
 
 SOURCES = [{'id': 'jwc',
   'name': '教务处',
@@ -6,6 +6,12 @@ SOURCES = [{'id': 'jwc',
   'home': 'https://jwc.hdu.edu.cn/',
   'group': 'school',
   'parser': 'webplus'},
+ {'id': 'jwcin',
+  'name': '教务处（校内站）',
+  'url': 'https://jwcin.hdu.edu.cn/tzgg/list.htm',
+  'home': 'https://jwcin.hdu.edu.cn/main.htm',
+  'group': 'school',
+  'parser': 'jwcin'},
  {'id': 'com',
   'name': '通信工程学院',
   'url': 'https://com.hdu.edu.cn/12370/list.htm',

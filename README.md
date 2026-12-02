@@ -1,14 +1,14 @@
 # 杭电通知集 · HDU Notice Hub
 
-把杭州电子科技大学的 **25 个选定公开通知栏目**汇集到本机网页，减少在不同网站之间来回查找的次数。
+把杭州电子科技大学的 **26 个选定通知栏目**汇集到本机网页，减少在不同网站之间来回查找的次数。
 
-当前版本：**V1.0.1**。项目由学生开发和维护，**非学校官方平台**；通知要求、正文和附件请以官方原文为准。
+当前版本：**V1.0.2**。项目由学生开发和维护，**非学校官方平台**；通知要求、正文和附件请以官方原文为准。
 
-[下载 Windows 安装程序](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/download/V1.0.1/hdu-notice-hub-V1.0.1-windows-x64-Setup.exe) · [安装与使用手册](docs/INSTALL.md) · [下载 PDF 手册](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/download/V1.0.1/hdu-notice-hub-V1.0.1-install.pdf) · [全部版本](https://github.com/xiangyu-wang08/hdu-notice-hub/releases)
+[下载 Windows 安装程序](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/download/V1.0.2/hdu-notice-hub-V1.0.2-windows-x64-Setup.exe) · [安装与使用手册](docs/INSTALL.md) · [下载 PDF 手册](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/download/V1.0.2/hdu-notice-hub-V1.0.2-install.pdf) · [全部版本](https://github.com/xiangyu-wang08/hdu-notice-hub/releases)
 
 ## 能做什么
 
-- 一次获取 6 个校级平台、19 个学院／教学单位的选定通知栏目。
+- 一次获取 7 个校级来源、19 个学院／教学单位的选定通知栏目。教务处校内站需要设备能访问校园网。
 - 按来源分组、具体来源、时间范围和标题关键词筛选，按官网发布日期排序。
 - 查看每个来源的成功、部分成功或失败状态，单独重试失败来源。
 - 保存本地缓存，重启或离线时继续查看已获取的标题、日期和原文链接。
@@ -33,7 +33,7 @@
 
 ### Windows 10 / 11 x64：安装版（推荐）
 
-1. 点击 [下载 Setup.exe](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/download/V1.0.1/hdu-notice-hub-V1.0.1-windows-x64-Setup.exe)，不用下载或解压程序 ZIP。
+1. 点击 [下载 Setup.exe](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/download/V1.0.2/hdu-notice-hub-V1.0.2-windows-x64-Setup.exe)，不用下载或解压程序 ZIP。
 2. 双击安装程序，按中文安装向导完成安装。默认安装到当前用户目录，不需要安装 Python 或管理员权限。
 3. 使用桌面或开始菜单中的 **杭电通知集** 快捷方式启动，浏览器会自动打开本机网页。
 4. 点击 **一键获取通知**。首次使用需要联网获取。
@@ -43,11 +43,11 @@
 
 使用期间保持服务窗口运行，可以最小化。只关闭网页不会停止服务。默认地址为 `http://127.0.0.1:8765/`；端口占用时尝试 `8766` 至 `8775`，以窗口显示地址为准。
 
-如需免安装使用，也提供 [便携 ZIP](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/download/V1.0.1/hdu-notice-hub-V1.0.1-windows-x64.zip)：完整解压并保留 `_internal`，双击 EXE，结束时运行同目录的 `关闭服务.cmd`。
+如需免安装使用，也提供 [便携 ZIP](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/download/V1.0.2/hdu-notice-hub-V1.0.2-windows-x64.zip)：完整解压并保留 `_internal`，双击 EXE，结束时运行同目录的 `关闭服务.cmd`。
 
 ### Python 3.10+：源码版
 
-下载并解压 [源码 ZIP](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/download/V1.0.1/hdu-notice-hub-V1.0.1-source.zip)，在包含 `portable_launcher.py` 的目录打开终端：
+下载并解压 [源码 ZIP](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/download/V1.0.2/hdu-notice-hub-V1.0.2-source.zip)，在包含 `portable_launcher.py` 的目录打开终端：
 
 ```powershell
 python --version
@@ -91,13 +91,14 @@ python portable_launcher.py --stop
 
 AI 回答供辅助阅读，请核对官方原文中的截止日期、办理要求和附件。AI 设置的 Key 加密保存依赖 Windows；其他系统的源码用户仍可使用普通搜索。
 
-## 25 个选定来源
+## 26 个选定来源
 
 来源清单及解析类型由 [sources.py](sources.py) 维护。名称是项目中配置的栏目名称，网站当前展示名称可能变化。
 
-| 校级平台（6 个） | 选定官方栏目 |
+| 校级来源（7 个） | 选定官方栏目 |
 | --- | --- |
 | 教务处 | [通知公告](https://jwc.hdu.edu.cn/13022/list.htm) |
+| 教务处（校内站） | [通知公告](https://jwcin.hdu.edu.cn/tzgg/list.htm) |
 | 学校官网 | [通知公告](https://www.hdu.edu.cn/tzgg/list.htm) |
 | 图书馆 | [通知公告](https://tsg.hdu.edu.cn/13807/list.htm) |
 | 研究生院 | [通知公告](https://grs.hdu.edu.cn/13270/list.htm) |
@@ -136,7 +137,7 @@ AI 回答供辅助阅读，请核对官方原文中的截止日期、办理要�
 
 ```text
 server.py                 本机 HTTP 服务、官网列表解析与缓存
-sources.py                25 个来源配置
+sources.py                26 个来源配置
 ai_service.py             可选 AI 任务、接口调用与 DPAPI 配置
 notice_content.py         按需读取通知公开 HTML 正文
 portable_launcher.py      启动、端口回退与关闭控制
@@ -160,7 +161,7 @@ py -3.12 -m venv .venv-build
 powershell -NoProfile -ExecutionPolicy Bypass -File packaging/build.ps1
 ```
 
-构建产物输出到 `release/V1.0.1/`，版本由 [VERSION](VERSION) 统一读取。构建依赖固定在 [packaging/build-requirements.txt](packaging/build-requirements.txt)，详细贡献约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+构建产物输出到 `release/V1.0.2/`，版本由 [VERSION](VERSION) 统一读取。构建依赖固定在 [packaging/build-requirements.txt](packaging/build-requirements.txt)，详细贡献约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 源码附带已生成的 PDF 手册。修改 `docs/INSTALL.md` 后，先安装独立文档依赖并重建 PDF，再制作发布包：
 

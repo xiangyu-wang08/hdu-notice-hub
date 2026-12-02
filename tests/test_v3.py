@@ -17,9 +17,31 @@ BY_ID = {s['id']: s for s in SOURCES}
 
 class V3Tests(unittest.TestCase):
     def test_source_inventory(self):
-        self.assertEqual(len(BY_ID), 25)
-        self.assertEqual(len({s['url'] for s in SOURCES}), 25)
-        self.assertEqual(sum(s['group'] == 'school' for s in SOURCES), 6)
+        self.assertEqual(len(BY_ID), 26)
+        self.assertEqual(len({s['url'] for s in SOURCES}), 26)
+        self.assertEqual(sum(s['group'] == 'school' for s in SOURCES), 7)
+
+    def test_campus_academic_office_reads_notices_and_follows_pagination(self):
+        origin = 'https://jwcin.hdu.edu.cn'
+        source = BY_ID.get('jwcin')
+        self.assertIsNotNone(source, 'The campus academic office must have its own source')
+        self.assertEqual(source['url'], origin + '/tzgg/list.htm')
+        first = '''<ul class="news_list list2"><li class="news-list n1 clearfix">
+          <div class="fr date">2026-11-26</div><div class="single-line sl-ellipsis">
+          <a href="/2026/1126/c4524a123/page.htm" title="关于本科生转专业工作的通知">关于本科生转专业...</a>
+          </div></li></ul><a class="next" href="/tzgg/list2.htm">下一页</a>'''
+        second = '''<ul class="news_list list2"><li class="news-list n1 clearfix">
+          <div class="fr date">2026-11-16</div><div class="single-line sl-ellipsis">
+          <a href="/2026/1116/c4524a456/page.htm" title="其他内容">四六级口语考试通知</a>
+          </div></li></ul>'''
+        pages = {origin + '/tzgg/list.htm': first, origin + '/tzgg/list2.htm': second}
+        result = collect_source(source, lambda url, timeout: pages[url])
+        self.assertIsNone(result['error'])
+        self.assertEqual(result['pages'], 2)
+        self.assertEqual([(item['source_id'], item['title'], item['date'], item['url']) for item in result['items']], [
+            ('jwcin', '关于本科生转专业工作的通知', '2026-11-26', origin + '/2026/1126/c4524a123/page.htm'),
+            ('jwcin', '四六级口语考试通知', '2026-11-16', origin + '/2026/1116/c4524a456/page.htm'),
+        ])
 
     def test_school_date_and_exclude_footer(self):
         html = '''<div class="col_news_list"><li class="news"><div class="news_title"><a href="/a.htm">校园活动</a></div><div class="news_day">09</div><div class="news_month">2026.10</div></li><a class="next" href="/tzgg/list2.htm">下一页</a></div><li class="news">页脚导航</li>'''

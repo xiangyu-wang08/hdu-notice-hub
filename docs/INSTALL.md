@@ -1,8 +1,8 @@
-# 杭电通知集 V1.0.1 安装与使用手册
+# 杭电通知集 V1.0.2 安装与使用手册
 
 适用项目：[xiangyu-wang08/hdu-notice-hub](https://github.com/xiangyu-wang08/hdu-notice-hub)。
 
-杭电通知集将 25 个选定公开通知栏目的标题、发布日期和原文链接汇集到本机网页，并提供可选的“问问 AI”辅助阅读。它是学生开发项目，非学校官方平台；通知正文、附件、截止时间和办理要求请以官方原文为准。
+杭电通知集将 26 个选定通知栏目的标题、发布日期和原文链接汇集到本机网页，并提供可选的“问问 AI”辅助阅读。它是学生开发项目，非学校官方平台；通知正文、附件、截止时间和办理要求请以官方原文为准。
 
 ## 1. 先选择使用方式
 
@@ -18,20 +18,20 @@
 
 ## 2. 下载文件
 
-打开 [V1.0.1 发布页](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/tag/V1.0.1)，在 Assets 中优先选择安装程序：
+打开 [V1.0.2 发布页](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/tag/V1.0.2)，在 Assets 中优先选择安装程序：
 
 | 文件 | 用途 |
 | --- | --- |
-| [hdu-notice-hub-V1.0.1-windows-x64-Setup.exe](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/download/V1.0.1/hdu-notice-hub-V1.0.1-windows-x64-Setup.exe) | 推荐：双击安装，之后从桌面或开始菜单启动，无需手动解压 |
-| [hdu-notice-hub-V1.0.1-windows-x64.zip](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/download/V1.0.1/hdu-notice-hub-V1.0.1-windows-x64.zip) | 备用便携版，需要完整解压后运行 |
-| [hdu-notice-hub-V1.0.1-source.zip](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/download/V1.0.1/hdu-notice-hub-V1.0.1-source.zip) | 完整项目源码，需要 Python |
-| [hdu-notice-hub-V1.0.1-install.pdf](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/download/V1.0.1/hdu-notice-hub-V1.0.1-install.pdf) | 可下载保存的安装手册 |
+| [hdu-notice-hub-V1.0.2-windows-x64-Setup.exe](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/download/V1.0.2/hdu-notice-hub-V1.0.2-windows-x64-Setup.exe) | 推荐：双击安装，之后从桌面或开始菜单启动，无需手动解压 |
+| [hdu-notice-hub-V1.0.2-windows-x64.zip](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/download/V1.0.2/hdu-notice-hub-V1.0.2-windows-x64.zip) | 备用便携版，需要完整解压后运行 |
+| [hdu-notice-hub-V1.0.2-source.zip](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/download/V1.0.2/hdu-notice-hub-V1.0.2-source.zip) | 完整项目源码，需要 Python |
+| [hdu-notice-hub-V1.0.2-install.pdf](https://github.com/xiangyu-wang08/hdu-notice-hub/releases/download/V1.0.2/hdu-notice-hub-V1.0.2-install.pdf) | 可下载保存的安装手册 |
 
 安装版只需下载 Setup.exe；选择便携版或源码版时保留 ZIP 便于再次解压。可同时下载 `SHA256.json`，在 PowerShell 中计算文件校验值，与清单中同名文件的值逐字比较：
 
 ```powershell
 $file = Join-Path $env:USERPROFILE 'Downloads'
-$file = Join-Path $file 'hdu-notice-hub-V1.0.1-windows-x64-Setup.exe'
+$file = Join-Path $file 'hdu-notice-hub-V1.0.2-windows-x64-Setup.exe'
 Get-FileHash -Algorithm SHA256 -LiteralPath $file
 ```
 
@@ -41,7 +41,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath $file
 
 ### 3.1 下载与安装
 
-在 V1.0.1 发布页点击 `hdu-notice-hub-V1.0.1-windows-x64-Setup.exe`。下载完成后双击，按中文安装向导接受 MIT 许可、确认目录并安装。不需要先解压 ZIP，也不需要安装 Python。
+在 V1.0.2 发布页点击 `hdu-notice-hub-V1.0.2-windows-x64-Setup.exe`。下载完成后双击，按中文安装向导接受 MIT 许可、确认目录并安装。不需要先解压 ZIP，也不需要安装 Python。
 
 默认目录为 `%LOCALAPPDATA%\Programs\HDUNoticeHub`，安装和快捷方式只面向当前用户，不要求管理员权限。也可以选择空目录，或本程序已有的安装目录；安装程序会拒绝覆盖不属于本程序的非空目录。
 
@@ -115,7 +115,7 @@ python --version
 
 ### 5.2 下载并打开源码目录
 
-完整解压 `hdu-notice-hub-V1.0.1-source.zip`。打开包含下列内容的目录：
+完整解压 `hdu-notice-hub-V1.0.2-source.zip`。打开包含下列内容的目录：
 
 ```text
 portable_launcher.py
@@ -183,7 +183,7 @@ python server.py --port 8766
 
 ### 6.1 覆盖范围
 
-本版本接入 6 个校级平台和 19 个学院／教学单位，共 25 个选定公开栏目。校级平台包括教务处、学校官网、图书馆、研究生院、就业网和学工部。完整清单见 [README](../README.md)。
+本版本接入 7 个校级来源和 19 个学院／教学单位，共 26 个选定栏目。校级来源包括教务处、教务处（校内站）、学校官网、图书馆、研究生院、就业网和学工部。读取校内站时，设备需要能访问校园网。完整清单见 [README](../README.md)。
 
 每次每个来源最多读取五页，不保证覆盖全校、所有栏目或全部历史通知。时间筛选只作用于已读取内容，因此“近 90 天”不代表这 90 天的通知已被全部读取，“全部已获取”也不等于全部历史通知。
 
@@ -269,7 +269,7 @@ Key 通过当前 Windows 用户的 **DPAPI** 加密写入程序目录的 `data/a
 4. 先确认新版能够启动。服务停止时，可将备份的 `notices.json` 放入新版 `data/`。已有 AI 配置可在同一电脑、同一 Windows 用户下迁移 `ai-settings.json`；换电脑或 Windows 用户请重新填写 Key。
 5. 重新启动并联网获取；如果提示缓存无法读取，保留备份，重新获取即可。
 
-从 V1.0.0 升级到 V1.0.1 可沿用已有通知缓存；旧版没有 AI 配置，首次自行填写即可。全新解压不迁入数据时，通知列表和 AI 三项均为空。不要迁移 `portable-runtime.json`，也不要把旧版 `_internal` 与新版混合；后续版本的兼容性以对应说明为准。
+从 V1.0.0 或 V1.0.1 升级到 V1.0.2 可沿用已有通知缓存。V1.0.1 已保存的 AI 配置可在同一 Windows 账号下继续使用。全新解压不迁入数据时，通知列表和 AI 三项均为空。不要迁移 `portable-runtime.json`，也不要把旧版 `_internal` 与新版混合；后续版本的兼容性以对应说明为准。
 
 ### 8.4 卸载
 
@@ -327,6 +327,6 @@ Key 通过当前 Windows 用户的 **DPAPI** 加密写入程序目录的 `data/a
 
 ## 10. 反馈与许可
 
-反馈入口：[GitHub Issues](https://github.com/xiangyu-wang08/hdu-notice-hub/issues)。请提供 V1.0.1、系统类型、运行方式、具体来源、复现步骤和完整错误，提交前去除个人信息与凭据。反馈 AI 问题时不要提交 API Key、`ai-settings.json` 或未经检查的 `data/` 目录。
+反馈入口：[GitHub Issues](https://github.com/xiangyu-wang08/hdu-notice-hub/issues)。请提供 V1.0.2、系统类型、运行方式、具体来源、复现步骤和完整错误，提交前去除个人信息与凭据。反馈 AI 问题时不要提交 API Key、`ai-settings.json` 或未经检查的 `data/` 目录。
 
 项目代码与文档按 [MIT License](../LICENSE) 开源，第三方组件遵循各自许可，见 [第三方说明](../THIRD_PARTY_NOTICES.md)。学校网站的通知原文和附件仍归各自权利人所有。

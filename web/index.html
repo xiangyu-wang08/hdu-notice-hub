@@ -2,17 +2,17 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>杭电通知集 · V1.0.1</title>
+  <title>杭电通知集 · V1.0.2</title>
   <meta name="description" content="本机运行的杭电通知聚合工具，汇集校级平台与各学院公开通知。">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <header class="topbar"><div class="brand"><span class="brand-icon" aria-hidden="true">讯</span><span>杭电通知集<span class="brand-en">HDU NOTICE</span></span></div><span class="local-pill"><i></i> V1.0.1 · 本机运行</span></header>
+  <header class="topbar"><div class="brand"><span class="brand-icon" aria-hidden="true">讯</span><span>杭电通知集<span class="brand-en">HDU NOTICE</span></span></div><span class="local-pill"><i></i> V1.0.2 · 本机运行</span></header>
   <main>
     <section class="hero">
       <div class="hero-copy"><div class="eyebrow">少一点来回查找，多一点从容。</div><h1>校园通知，<span>一处汇集。</span></h1><p>教务动态、竞赛报名、学院公告，一次查看。</p><div class="hero-actions"><button id="refresh" class="primary"><span id="refresh-icon" aria-hidden="true">↻</span><span id="refresh-text">一键获取通知</span></button><span id="last-updated">点击获取，读取各官方栏目的近期通知</span></div></div>
-      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="art-spark">✳</span><div class="paper paper-back"></div><div class="paper paper-front"><div class="paper-head"><span class="paper-symbol">H</span><span>HDU<br><b>校园消息</b></span><i></i></div><div class="paper-line line-long"></div><div class="paper-line"></div><div class="paper-line line-short"></div><div class="paper-bottom"><span>25 处来源 · 一次获取</span><span>↗</span></div></div><span class="art-tag">与你有关的，不错过。</span></div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="art-spark">✳</span><div class="paper paper-back"></div><div class="paper paper-front"><div class="paper-head"><span class="paper-symbol">H</span><span>HDU<br><b>校园消息</b></span><i></i></div><div class="paper-line line-long"></div><div class="paper-line"></div><div class="paper-line line-short"></div><div class="paper-bottom"><span>26 处来源 · 一次获取</span><span>↗</span></div></div><span class="art-tag">与你有关的，不错过。</span></div>
     </section>
     <div class="sources-head"><span class="eyebrow">通知来源 · <span id="source-total">—</span> 处</span><span class="sources-summary" id="sources-summary">正在读取来源…</span><button id="retry-failed" class="secondary" type="button" hidden>重试失败来源</button><button id="toggle-sources" class="tab" type="button" aria-expanded="false" aria-controls="sources">展开</button></div>
     <section class="sources" id="sources" aria-label="通知来源，可滚动查看全部来源" tabindex="0" hidden></section>
@@ -30,7 +30,7 @@
       <div id="notice-list" aria-live="polite"></div>
       <div class="list-bottom"><span id="list-summary">尚未获取通知</span><button id="show-more" class="secondary" hidden>再显示 20 条 ↓</button></div>
     </section>
-    <aside class="scope-note"><span aria-hidden="true">ⓘ</span><p>6 个校级平台与 19 个学院／教学单位，共 25 个选定栏目。每个来源最多读取 5 页；时间筛选仅作用于已获取内容，不代表全校或所选时段的全部通知。通知正文及附件请以官方原文为准。<br>网页在本机运行，获取新通知需要联网；已获取内容保存在本机。</p></aside>
+    <aside class="scope-note"><span aria-hidden="true">ⓘ</span><p>7 个校级来源与 19 个学院／教学单位，共 26 个选定栏目。每个来源最多读取 5 页；时间筛选仅作用于已获取内容，不代表全校或所选时段的全部通知。通知正文及附件请以官方原文为准。<br>网页在本机运行，获取新通知需要联网；读取教务处校内站需要能访问校园网，已获取内容保存在本机。</p></aside>
   </main>
   <footer><span>杭电通知集 <span class="footer-dot">·</span> 校园信息，一处汇集</span><span>学生开发原型 · 非学校官方平台</span></footer>
   <dialog id="ai-settings-dialog" class="ai-settings-dialog" aria-labelledby="ai-settings-title" aria-describedby="ai-settings-description"><div class="dialog-heading"><h2 id="ai-settings-title">AI 设置</h2><button id="ai-settings-close" class="dialog-close" type="button" aria-label="关闭 AI 设置">×</button></div><p id="ai-settings-description">填写兼容 OpenAI 的接口地址和模型名。配置保存在本机；API Key 不会回显。</p><form id="ai-settings-form" autocomplete="off"><label class="settings-field" for="ai-base-url">Base URL<input id="ai-base-url" type="url" inputmode="url" placeholder="https://你的服务地址/v1" maxlength="2048" autocomplete="off" spellcheck="false"><span>使用 HTTPS，填写服务商提供的接口根地址。</span></label><label class="settings-field" for="ai-api-key">API Key<input id="ai-api-key" type="password" maxlength="4096" placeholder="输入 API Key" autocomplete="new-password" spellcheck="false"><span id="ai-key-state">尚未保存 API Key</span></label><button id="ai-clear-key" class="text-button clear-key-button" type="button" disabled>清除已保存的 Key</button><label class="settings-field" for="ai-model">模型名<input id="ai-model" type="text" placeholder="手动填写模型名" maxlength="200" autocomplete="off" spellcheck="false"><span>请与服务商支持的模型名称保持一致。</span></label><p class="settings-fee-note">「测试连接」会使用当前表单发送一次短提示词请求，模型可能先进行思考并产生少量费用；测试不会保存配置。</p><p id="ai-settings-message" class="settings-message" role="status" aria-live="polite"></p><div class="dialog-actions"><button id="ai-settings-test" class="secondary" type="button">测试连接</button><button id="ai-settings-save" class="primary" type="submit">保存设置</button></div></form></dialog>

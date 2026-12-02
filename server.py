@@ -116,8 +116,14 @@ def parse_page(html, source, page_url):
     tree = Document(html).root
     if adapter == 'school':
         tree = next(tree.find(cls='col_news_list'), Node())
-    row_class = {'webplus': 'jzlb', 'school': 'news', 'career': 'newsList'}[adapter]
-    rows = list(tree.find(cls=row_class))
+    row_class, title_class, date_class = {
+        'webplus': ('jzlb', 'btt3', 'fbsj4'),
+        'school': ('news', 'news_title', 'news_month'),
+        'career': ('newsList', 'span1', 'span2'),
+        'jwcin': ('news-list', 'single-line', 'date'),
+    }[adapter]
+    list_tree = next(tree.find(tag='ul', cls='news_list'), Node()) if adapter == 'jwcin' else tree
+    rows = list(list_tree.find(cls=row_class))
     if not rows:
         # Only an explicit empty marker in the known list template counts as success.
         if adapter != 'career' and any(n.text().strip() == '0' for n in tree.find(tag='em', cls='all_count')):
@@ -127,14 +133,13 @@ def parse_page(html, source, page_url):
         raise ValueError('未找到通知列表，网站可能变更或暂时返回了验证页面')
     items = []
     for row in rows:
-        title_class, date_class = {'webplus': ('btt3', 'fbsj4'), 'school': ('news_title', 'news_month'), 'career': ('span1', 'span2')}[adapter]
         title_node = next(row.find(cls=title_class), None)
         date_node = next(row.find(cls=date_class), None)
         anchor = next(title_node.find(tag='a'), None) if title_node else None
         if not anchor or not date_node:
             raise ValueError('通知条目缺少标题或日期，请核对官网结构')
         title = ' '.join(anchor.text().split())
-        if adapter == 'school' and re.search(r'(?:\.{3}|…+)$', title):
+        if adapter in ('school', 'jwcin') and re.search(r'(?:\.{3}|…+)$', title):
             full_title = ' '.join((anchor.attrs.get('title') or '').split())
             prefix = re.sub(r'(?:\.{3}|…+)$', '', title).rstrip()
             if prefix and full_title.startswith(prefix) and len(full_title) > len(prefix) and not re.search(r'(?:\.{3}|…+)$', full_title):

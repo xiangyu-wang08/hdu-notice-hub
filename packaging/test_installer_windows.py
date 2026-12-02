@@ -125,7 +125,8 @@ def main(upgrade_from=None):
         assert_installation(initial_version, desktop, menu, current_manual=not upgrade_from)
         proc = subprocess.Popen([str(exe), '--no-browser'], creationflags=FLAGS, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         initial_state = wait_state()
-        assert len(initial_state['sources']) == 25 and initial_state['notices'] == []
+        expected_initial_sources = 25 if initial_version in {'V1.0.0', 'V1.0.1'} else 26
+        assert len(initial_state['sources']) == expected_initial_sources and initial_state['notices'] == []
         settings_file = TARGET / 'data/ai-settings.json'
         assert not settings_file.exists(), 'A clean install contains AI runtime settings'
         if not upgrade_from:
@@ -133,8 +134,12 @@ def main(upgrade_from=None):
             assert not settings_file.exists(), 'Reading empty AI settings persisted a configuration'
             assert_configuration(ai_settings(TEST_SETTINGS))
         else:
-            # V1.0.0 has no AI routes; seed only this isolated future-format fixture.
-            assert_configuration(Settings(settings_file).save(TEST_SETTINGS))
+            if initial_version == 'V1.0.0':
+                # V1.0.0 has no AI routes; seed an isolated compatible fixture.
+                assert_configuration(Settings(settings_file).save(TEST_SETTINGS))
+            else:
+                assert ai_settings() == EMPTY_SETTINGS
+                assert_configuration(ai_settings(TEST_SETTINGS))
         protected_settings = settings_file.read_bytes()
         assert TEST_KEY.encode() not in protected_settings, 'The test Key was stored as plaintext'
         assert_configuration(Settings(settings_file).public())
@@ -160,7 +165,7 @@ def main(upgrade_from=None):
         assert_installation(TAG, desktop, menu, current_manual=True)
         proc = subprocess.Popen([str(exe), '--no-browser'], creationflags=FLAGS, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         upgraded_state = wait_state()
-        assert len(upgraded_state['sources']) == 25
+        assert len(upgraded_state['sources']) == 26
         assert len(upgraded_state['notices']) == 1 and upgraded_state['notices'][0]['id'] == 'installer-qa-fixture'
         assert next(source for source in upgraded_state['sources'] if source['id'] == 'jwc')['from_cache']
         assert_configuration(ai_settings())

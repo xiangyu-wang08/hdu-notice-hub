@@ -1,4 +1,4 @@
-杭电通知集 V1.0.1 — Windows 免安装版
+杭电通知集 V1.0.2 — Windows 免安装版
 
 适用：Windows 10 / 11，64 位（x64）电脑。
 不需要安装 Python、Node.js、Codex 或第三方依赖，不需要管理员权限。
@@ -6,7 +6,7 @@
 【启动】
 1. 将整个 ZIP 完整解压到普通文件夹，比如桌面或文档目录。
 2. 双击“杭电通知集.exe”。
-3. 浏览器会自动打开网页，点击“一键获取通知”即可读取25 个选定官方栏目。
+3. 浏览器会自动打开网页，点击“一键获取通知”即可读取 26 个选定栏目。读取教务处校内站需要能访问校园网。
 4. 启动时出现的服务窗口可最小化，请在使用期间保持运行。
 
 如果浏览器未自动打开，复制服务窗口中显示的网页地址到浏览器。
@@ -61,7 +61,7 @@ Key由当前Windows用户的DPAPI加密保存到data/ai-settings.json，不以�
 
 【源码与完整说明书】
 项目：https://github.com/xiangyu-wang08/hdu-notice-hub
-源码包：hdu-notice-hub-V1.0.1-source.zip，需 Python 3.10+，运行只用标准库。
+源码包：hdu-notice-hub-V1.0.2-source.zip，需 Python 3.10+，运行只用标准库。
 本地安装部署说明书.pdf 位于本目录，介绍免安装版与源码版的完整使用步骤。
 项目采用 MIT 许可证，第三方组件许可见 licenses 和 THIRD_PARTY_NOTICES.md。
 

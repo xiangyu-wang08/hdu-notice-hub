@@ -82,7 +82,7 @@ def check():
         except HTTPError as exc:
             assert exc.code == 403
         get('/api/refresh', port, b'{}', {'Content-Type': 'application/json', 'Origin': f'http://127.0.0.1:{port}'})
-        assert len(state['sources']) == 25
+        assert len(state['sources']) == 26
         deadline = time.monotonic() + 270
         while time.monotonic() < deadline:
             state = json.loads(get('/api/state', port))

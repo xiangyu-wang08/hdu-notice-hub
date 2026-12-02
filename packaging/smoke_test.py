@@ -97,7 +97,9 @@ def check(bundle=None, scripts=False, source_root=ROOT, concurrent=False):
             proc, record, state = launch()
             port = record['port']
             assert port != 8765
-            assert len(state['sources']) == 25 and state['notices'] == []
+            assert len(state['sources']) == 26 and state['notices'] == []
+            campus = next(s for s in state['sources'] if s['id'] == 'jwcin')
+            assert campus['group'] == 'school' and campus['name'] == '教务处（校内站）'
             assert not (target / 'data/ai-settings.json').exists()
             assert json.loads(request(port, '/api/ai/settings')) == {
                 'base_url': '', 'model': '', 'key_saved': False, 'configured': False, 'warning': None,
@@ -139,7 +141,7 @@ def check(bundle=None, scripts=False, source_root=ROOT, concurrent=False):
                 assert not runtime.exists()
                 proc = None
             print(json.dumps(dict(mode='scripts' if scripts else ('portable' if bundle else 'source'), version=APP_VERSION, pass_=True, concurrent_launches=4 if concurrent else 1,
-                                  checks=['version', 'clean-first-run', 'blank-ai-settings', '25-sources', 'assets', 'port-fallback', 'repeat-launch', 'origin-and-shutdown-token', 'invalid-selection', 'cache-restart', 'graceful-stop']), ensure_ascii=False))
+                                  checks=['version', 'clean-first-run', 'blank-ai-settings', '26-sources', 'assets', 'port-fallback', 'repeat-launch', 'origin-and-shutdown-token', 'invalid-selection', 'cache-restart', 'graceful-stop']), ensure_ascii=False))
         finally:
             if proc and proc.poll() is None:
                 subprocess.run(stop_command, cwd=target, env=env, capture_output=True, timeout=15, creationflags=FLAGS)
